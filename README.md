@@ -1,11 +1,10 @@
-# Window Gaps / Espaço entre janelas
+# Window Gaps
 
 A small plugin for the [Denial](https://github.com/denialwm/denial) desktop.
 It does one thing: it makes the space between your windows, and between the
 windows and the edges of the screen, bigger. Turn it off and the space goes
 back to exactly what you had.
 
-*Português abaixo.*
 
 ## Install
 
@@ -67,71 +66,6 @@ around them.
   comes back.
 
 ---
-
-## Em português
-
-Um plugin pequeno para o Denial. Ele faz uma coisa só: aumenta o espaço entre
-as janelas, e entre as janelas e as bordas da tela. Ao desligar, o espaço volta
-exatamente ao que era.
-
-### Instalar
-
-```sh
-denial-plugins add https://github.com/denialwm-extras/denial_gaps.git && denial-plugins apply
-```
-
-Para voltar à versão de antes: `denial-plugins undo`. Para remover, desligue
-o espaço com Ctrl+T antes e depois rode
-`denial-plugins remove denial_gaps && denial-plugins apply`.
-
-### O que ele faz
-
-- **Um liga/desliga.** Ligado: as janelas ganham mais espaço em volta.
-  Desligado: o espaço antigo volta, igualzinho.
-- **Controles no meio da tela.** Quando o atalho liga, abre um painel de
-  vidro no meio da tela: a chave, um desenho pequeno do espaço, o tamanho em
-  px e um controle deslizante de 0 a 64 px, de 2 em 2, com botões − e +.
-  Pequeno (8), Médio (16, o padrão) e Grande (28) são as marcas de
-  referência. As mudanças valem na hora; não há botão Salvar. Com mais de um
-  monitor, ele abre no monitor da janela em uso, ou no principal quando
-  nenhuma janela está em foco.
-- **Todos os lados juntos.** O mesmo espaço vale entre as janelas e nas quatro
-  bordas da tela. Um tamanho diferente para cada lado depende de uma mudança
-  no Denial.
-- **Um aviso curto.** Quando o atalho desliga, aparece uma pílula de vidro no
-  meio da tela por cerca de 1,6 segundo, que some sozinha. Ela nunca pega seus
-  cliques. Com movimento reduzido, ela só esmaece.
-- **Não atrapalha.** Se a janela em uso estiver em tela cheia ou maximizada, o
-  atalho não faz nada, nenhum painel abre e um aviso curto explica o motivo.
-
-Ele não muda a forma como as janelas são organizadas. Só muda o espaço em volta
-delas.
-
-### Como usar
-
-1. Aperte **Ctrl+T**. Se o espaço estiver desligado, ele liga e o painel abre.
-   Aperte de novo para fechar o painel. Com o painel fechado, o Ctrl+T
-   desliga o espaço.
-2. No painel: arraste o controle ou use **← →** (2 px), **Shift + ← →** (8 px),
-   **Home/End** (0/64). **Espaço** liga ou desliga. **Esc**, **Enter**,
-   **Fechar**, **Ctrl+T** ou um clique fora fecham. **Restaurar padrão** volta a 16 px.
-   Ele também fecha sozinho após 4 segundos sem uso, mas não enquanto o
-   ponteiro estiver em cima dele.
-3. **Ctrl+T** é a tecla padrão: na primeira vez que o plugin
-   inicia, ele cadastra o Ctrl+T nos atalhos do Denial, mas só se o Ctrl+T
-   estiver livre. Uma tecla cadastrada no Denial não chega mais aos apps, então
-   o Ctrl+T deixa de abrir nova aba no navegador. Para usar outra tecla, abra os
-   **atalhos** do Denial e troque a ação **Espaço entre janelas**. Depois que
-   você troca ou remove, o plugin nunca põe o Ctrl+T de volta.
-
-### Bom saber
-
-- Não há página em Configurações: tudo fica no painel.
-- O Denial tem uma configuração só para esse espaço. O plugin guarda o seu
-  valor na primeira vez que você liga e devolve esse valor ao desligar.
-- O tamanho escolhido na primeira versão é mantido: o controle começa nele.
-- Se for remover o plugin com ele ligado, desligue antes para o seu espaço
-  voltar.
 
 ## License
 
