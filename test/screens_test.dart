@@ -59,7 +59,7 @@ void main() {
         child: MediaQuery(
           data: const MediaQueryData(size: Size(1200, 700)),
           child: Localizations(
-            locale: const Locale('pt'),
+            locale: const Locale('en'),
             delegates: const [DefaultWidgetsLocalizations.delegate],
             child: Directionality(
               textDirection: TextDirection.ltr,

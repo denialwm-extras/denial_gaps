@@ -52,7 +52,7 @@ void main() {
             textScaler: TextScaler.linear(textScale),
           ),
           child: Localizations(
-            locale: const Locale('pt'),
+            locale: const Locale('en'),
             delegates: const [DefaultWidgetsLocalizations.delegate],
             child: Directionality(
               textDirection: TextDirection.ltr,
@@ -156,7 +156,7 @@ void main() {
       expect(on(), isFalse);
       expect(padding(), 6);
       expect(panel, findsNothing);
-      expect(find.text('Espaço desligado'), findsOneWidget);
+      expect(find.text('Gaps off'), findsOneWidget);
       expect(regions().capturesKeyboard, isFalse);
       await t.pump(noticeTime);
     });
@@ -203,7 +203,7 @@ void main() {
       expect(on(), isFalse);
       expect(regions().capturesKeyboard, isFalse);
       expect(regions().childRegionsAboveWindows, isEmpty);
-      expect(find.text('Espaço em pausa'), findsOneWidget);
+      expect(find.text('Gaps paused'), findsOneWidget);
       await t.pump(noticeTime);
     });
 
@@ -214,7 +214,7 @@ void main() {
       await shortcut(t);
       expect(panel, findsNothing);
       expect(regions().capturesKeyboard, isFalse);
-      expect(find.text('Espaço em pausa'), findsOneWidget);
+      expect(find.text('Gaps paused'), findsOneWidget);
       await t.pump(noticeTime);
     });
   });
@@ -318,10 +318,10 @@ void main() {
       expect(padding(), 6);
       expect(panel, findsOneWidget);
       expect(
-        find.text('Desligado · seu espaço de antes voltou'),
+        find.text('Off · your previous spacing is back'),
         findsOneWidget,
       );
-      expect(find.text('quando ligar'), findsOneWidget);
+      expect(find.text('when on'), findsOneWidget);
 
       // While off, a new size is kept for later and the windows stay.
       await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -442,14 +442,14 @@ void main() {
     testWidgets('the marks under the slider and the size name', (t) async {
       await show(t);
       await shortcut(t);
-      for (final mark in ['0', 'P', 'M', 'G', '64']) {
+      for (final mark in ['0', 'S', 'M', 'L', '64']) {
         expect(find.text(mark), findsOneWidget);
       }
-      expect(find.text('Médio'), findsOneWidget);
+      expect(find.text('Medium'), findsOneWidget);
       final m = t.getCenter(find.text('M')).dx;
-      final p = t.getCenter(find.text('P')).dx;
-      final g = t.getCenter(find.text('G')).dx;
-      expect(p < m && m < g, isTrue);
+      final s = t.getCenter(find.text('S')).dx;
+      final l = t.getCenter(find.text('L')).dx;
+      expect(s < m && m < l, isTrue);
       expect(find.text('px'), findsOneWidget);
     });
 
@@ -475,7 +475,7 @@ void main() {
       await shortcut(t);
       final node = t.getSemantics(slider);
       expect(node.value, '16 px');
-      expect(node.label, 'Tamanho do espaço');
+      expect(node.label, 'Gap size');
       expect(node.increasedValue, '18 px');
       expect(node.decreasedValue, '14 px');
       handle.dispose();

@@ -48,7 +48,7 @@ void main() {
     testWidgets('the action has a valid ID and short texts', (t) async {
       expect(_identity.hasMatch(action.id), isTrue);
       expect(action.id, 'denial_gaps.toggle');
-      for (final code in ['en', 'pt']) {
+      for (final code in ['en']) {
         late BuildContext context;
         await t.pumpWidget(
           _inLanguage(
@@ -113,8 +113,8 @@ void main() {
     });
 
     test('there is no Settings page; the action says what it does', () {
-      final pt = GapsStrings.forLanguage('pt');
-      expect(pt.actionDescription, contains('abre os controles'));
+      final en = GapsStrings.forLanguage('en');
+      expect(en.actionDescription, contains('opens its controls'));
       // The plugin's parts: the action and the surface. Discovery checks
       // the same from outside (see R3_RESULT.md).
       const List<Object> parts = [GapsToggleAction(), GapsNoticeSurface()];
@@ -133,7 +133,7 @@ void main() {
       required List<DenialWindow> windows,
       int? focused,
       bool screenFullscreen = false,
-      String language = 'pt',
+      String language = 'en',
       FakeShortcuts? shortcuts,
       Map<String, Object> plugins = const {},
       bool reduceMotion = false,
@@ -215,15 +215,15 @@ void main() {
       expect(padding(), 16);
       expect(panel, findsOneWidget);
       expect(pill, findsNothing, reason: 'turning on shows the panel only');
-      expect(find.text('Ligado · vale para todos os lados'), findsOneWidget);
+      expect(find.text('On · every side together'), findsOneWidget);
       await closePanel(t);
       expect(padding(), 16, reason: 'closing keeps it on');
 
       await press(t);
       expect(padding(), 6);
       expect(panel, findsNothing);
-      expect(find.text('Espaço desligado'), findsOneWidget);
-      expect(find.text('Seu espaço de antes voltou'), findsOneWidget);
+      expect(find.text('Gaps off'), findsOneWidget);
+      expect(find.text('Your previous spacing is back'), findsOneWidget);
       expect(opacity(t), 1);
       await t.pump(noticeTime);
       expect(opacity(t), 0);
@@ -239,8 +239,8 @@ void main() {
         GapsOptions.enabled.read(container.read(shellSettingsProvider)),
         isFalse,
       );
-      expect(find.text('Espaço em pausa'), findsOneWidget);
-      expect(find.text('Saia da tela cheia para usar'), findsOneWidget);
+      expect(find.text('Gaps paused'), findsOneWidget);
+      expect(find.text('Leave full screen to use it'), findsOneWidget);
       await t.pump(noticeTime);
     });
 
@@ -380,7 +380,7 @@ void main() {
       );
       await press(t);
       expect(t.takeException(), isNull);
-      final hint = find.text('Restaure a janela maximizada para usar');
+      final hint = find.text('Restore the maximized window to use it');
       expect(hint, findsOneWidget);
       // The test font draws every letter as a wide square, so it needs more
       // room than a real font; here it only checks the pill grows to fit
@@ -402,10 +402,10 @@ void main() {
           )
           .any((semantics) => semantics.properties.liveRegion ?? false);
       await press(t);
-      expect(live(find.text('Ligado · vale para todos os lados')), isTrue);
-      expect(live(find.text('Espaço entre janelas')), isFalse);
+      expect(live(find.text('On · every side together')), isTrue);
+      expect(live(find.text('Window gaps')), isFalse);
       expect(live(find.text('16')), isFalse);
-      expect(live(find.text('Restaurar padrão')), isFalse);
+      expect(live(find.text('Reset to default')), isFalse);
       final dialog = t
           .widgetList<Semantics>(
             find.ancestor(of: panel, matching: find.byType(Semantics)),
@@ -413,7 +413,7 @@ void main() {
           .where((semantics) => semantics.properties.scopesRoute ?? false)
           .single;
       expect(dialog.properties.namesRoute, isTrue);
-      expect(dialog.properties.label, 'Espaço entre janelas');
+      expect(dialog.properties.label, 'Window gaps');
       await closePanel(t);
       await press(t);
       expect(live(pill), isTrue);
