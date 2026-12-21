@@ -61,25 +61,6 @@ around them.
 **Super+G is the recommended binding.** Configure it in Denial's general
 **Settings → Shortcuts** page, keeping the **Window gaps** action target.
 
-**The code currently published on `main` still offers Ctrl+T on first start**,
-only if that key is free. Installing with the command above therefore does not
-yet guarantee Super+G. The published plugin preserves an existing custom binding
-and does not restore Ctrl+T after you change or remove it. Check general
-**Settings → Shortcuts** after installation and configure Super+G there.
-
-A planned update, **not yet released**, changes the
-first-start default to Super+G and adds automatic migration of only the exact
-legacy **Ctrl+T → Window gaps** binding. Custom bindings and intentional removals
-are preserved. In that pending version, an occupied Super+G or concurrent
-configuration edit defers migration without overwriting anything. Resolve a
-conflict in general **Shortcuts** settings; Ctrl+T becomes available to apps only
-after a successful migration or manual removal of its global binding.
-
-A global shortcut is handled before the focused app, including in full screen.
-The plugin's full-screen/maximized pause notice does not pass that key through
-to the app. Moving Window Gaps away from Ctrl+T avoids taking that chord from
-apps such as Krita, provided no other global Ctrl+T binding remains.
-
 ## Good to know
 
 - There is no separate plugin settings page: gap controls are in the panel;
